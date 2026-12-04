@@ -29,8 +29,8 @@ public class Asteroids {
     public Asteroids(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = 6;
-        dy = 6;
+        dx = -6;
+        dy = -6;
         width = 50;
         height = 50;
         isAlive = true;
@@ -40,9 +40,28 @@ public class Asteroids {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
         hitBox = new Rectangle(xpos, ypos, width, height);
         //System.out.println(xpos);
+    }
+
+    //todo: make a method called wrap
+    public void wrap() {
+        System.out.println(ypos);
+        if(ypos > 700) {//bottom wall
+            ypos = 0;
+        }
+        //todo: make the asteroids wrap on all walls
+        if(xpos > 1000) {
+            xpos = 0;
+        }
+        if(ypos < 0) {//bottom wall
+            ypos = 700;
+        }
+        if(xpos < 0) {
+            xpos = 1000;
+        }
     }
 }
